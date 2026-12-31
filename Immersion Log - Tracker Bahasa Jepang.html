@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b0f19" />
+  <title>Immersion Log — Tracker Bahasa Jepang</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #131a2a;
+      --card-elevated: #1a2338;
+      --border: #1f2937;
+      --border-strong: #334155;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --indigo: #6366f1;
+      --indigo-soft: rgba(99, 102, 241, 0.16);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.16);
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --heat-0: #111827;
+      --heat-1: #1e293b;
+      --heat-2: #1e3a5f;
+      --heat-3: #065f46;
+      --heat-4: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding-bottom: 48px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 2px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--indigo), var(--emerald));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+    }
+
+    .brand h1 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .btn-ghost {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .card-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Hero Progress Card */
+    .hero-stats {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .hero-hours {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .hero-hours span {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .hero-percent {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #0b1120;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--indigo), var(--emerald));
+      border-radius: 999px;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .pace-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .pace-row strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #0f1626;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .pill strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    /* Quick Log Form */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 480px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--indigo);
+    }
+
+    .duration-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .duration-row input {
+      flex: 1;
+    }
+
+    .duration-row select {
+      width: 96px;
+      flex-shrink: 0;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+      margin-bottom: 12px;
+    }
+
+    .preset-btn {
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--indigo);
+      background: var(--indigo-soft);
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, var(--indigo), #4f46e5);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.94;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.99);
+    }
+
+    /* Calendar Heatmap */
+    .cal-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cal-nav-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0b1120;
+      color: var(--text);
+      font-size: 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cal-nav-btn:hover {
+      border-color: var(--border-strong);
+    }
+
+    .cal-month-label {
+      font-size: 14px;
+      font-weight: 700;
+      min-width: 120px;
+      text-align: center;
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-bottom: 6px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-dim);
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+
+    .cal-cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      background: var(--heat-0);
+      padding: 5px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-start;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+
+    .cal-cell:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .cal-cell.empty {
+      background: transparent;
+      border-color: transparent;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .cal-cell.today {
+      border-color: var(--indigo);
+      box-shadow: 0 0 0 1px var(--indigo);
+    }
+
+    .cal-cell.lvl-1 { background: var(--heat-1); }
+    .cal-cell.lvl-2 { background: var(--heat-2); }
+    .cal-cell.lvl-3 { background: var(--heat-3); }
+    .cal-cell.lvl-4 { background: var(--heat-4); color: #052e16; }
+
+    .cal-date {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1;
+    }
+
+    .cal-cell.lvl-4 .cal-date {
+      color: #052e16;
+      font-weight: 700;
+    }
+
+    .cal-hours {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text);
+      align-self: flex-end;
+      line-height: 1;
+    }
+
+    .cal-cell.lvl-0 .cal-hours {
+      color: var(--text-dim);
+      font-weight: 500;
+      font-size: 10px;
+    }
+
+    .cal-cell.lvl-4 .cal-hours {
+      color: #022c22;
+    }
+
+    .note-dot {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+    }
+
+    .cal-legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .legend-scale {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .legend-box {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    /* Footer */
+    .footer-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-danger-ghost {
+      background: transparent;
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      color: #fda4af;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-danger-ghost:hover {
+      background: rgba(244, 63, 94, 0.12);
+    }
+
+    /* Modal / Drawer */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+      padding: 0;
+    }
+
+    .overlay.open {
+      display: flex;
+    }
+
+    @media (min-width: 600px) {
+      .overlay {
+        align-items: center;
+        padding: 16px;
+      }
+    }
+
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px 20px 0 0;
+      width: 100%;
+      max-width: 520px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 20px;
+      animation: slideUp 0.2s ease-out;
+    }
+
+    @media (min-width: 600px) {
+      .modal {
+        border-radius: 20px;
+      }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0.6; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .close-btn {
+      background: #0b1120;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .session-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .session-item {
+      background: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .session-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .session-meta {
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .session-note {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .del-btn {
+      background: transparent;
+      border: 1px solid rgba(244, 63, 94, 0.3);
+      color: #fda4af;
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 11px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .blocker-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tag-btn {
+      background: #0b1120;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tag-btn.active {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: var(--amber);
+      color: #fcd34d;
+      font-weight: 600;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 14px 0;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1e293b;
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 200;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .empty-state {
+      font-size: 13px;
+      color: var(--text-dim);
+      padding: 12px;
+      text-align: center;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">日</div>
+        <div>
+          <h1>Immersion Log</h1>
+          <p>Catat jam asli, lihat sejauh mana perjuanganmu</p>
+        </div>
+      </div>
+      <button class="btn-ghost" id="btnEditGoalTop">Edit Target</button>
+    </header>
+
+    <!-- 1. Hero Progress Card -->
+    <section class="card">
+      <div class="card-header" style="margin-bottom: 6px;">
+        <span class="card-subtitle">Total Progress Immersion</span>
+        <span class="card-subtitle tabular" id="remainingText">Sisa 1,000.0 jam</span>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-hours tabular" id="heroHours">0.0 <span>/ 1,000 jam</span></div>
+        <div class="hero-percent tabular" id="heroPercent">0.0%</div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="pace-row">
+        <div>Rata-rata: <strong class="tabular" id="avgDaily">0.00 jam/hari</strong></div>
+        <div>Estimasi selesai: <strong class="tabular" id="etaText">—</strong></div>
+      </div>
+      <div class="pill-list" id="mediumBreakdown"></div>
+    </section>
+
+    <!-- 2. Quick Log Card -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Quick Log Immersion</div>
+          <div class="card-subtitle">Input sat-set, langsung update kalender & target</div>
+        </div>
+      </div>
+      <form id="quickLogForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="logDate">Tanggal</label>
+            <input type="date" id="logDate" required />
+          </div>
+          <div class="field">
+            <label for="logMedium">Medium</label>
+            <select id="logMedium" required>
+              <option value="YouTube">YouTube</option>
+              <option value="Manga">Manga</option>
+              <option value="Anime">Anime</option>
+              <option value="Podcast">Podcast</option>
+              <option value="Reading/Novel">Reading / Novel</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom: 8px;">
+          <label for="logDuration">Durasi</label>
+          <div class="duration-row">
+            <input type="number" id="logDuration" step="any" min="0.1" placeholder="Contoh: 45 atau 1.5" required />
+            <select id="logUnit">
+              <option value="minutes">Menit</option>
+              <option value="hours">Jam</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="preset-row">
+          <button type="button" class="preset-btn" data-min="15">+15m</button>
+          <button type="button" class="preset-btn" data-min="30">+30m</button>
+          <button type="button" class="preset-btn" data-min="60">+1j</button>
+          <button type="button" class="preset-btn" data-min="90">+1.5j</button>
+        </div>
+
+        <div class="field" style="margin-bottom: 12px;">
+          <label for="logNote">Catatan sesi (opsional)</label>
+          <input type="text" id="logNote" placeholder="Misal: Nonton vlog JP tanpa sub / Baca Yotsubato vol 2" />
+        </div>
+
+        <button type="submit" class="btn-primary">Simpan Log Immersion</button>
+      </form>
+    </section>
+
+    <!-- 3. Calendar Heatmap Card -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Kalender Immersion</div>
+          <div class="card-subtitle">Klik tanggal buat lihat sesi & catat gangguan</div>
+        </div>
+        <div class="cal-nav">
+          <button type="button" class="cal-nav-btn" id="prevMonth" aria-label="Bulan sebelumnya">‹</button>
+          <div class="cal-month-label" id="calMonthLabel">Desember 2026</div>
+          <button type="button" class="cal-nav-btn" id="nextMonth" aria-label="Bulan berikutnya">›</button>
+        </div>
+      </div>
+
+      <div class="cal-weekdays">
+        <div>Sen</div><div>Sel</div><div>Rab</div><div>Kam</div><div>Jum</div><div>Sab</div><div>Min</div>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+
+      <div class="cal-legend">
+        <span><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--amber);margin-right:4px;"></span>Ada tag gangguan/catatan</span>
+        <div class="legend-scale">
+          <span>0j</span>
+          <span class="legend-box" style="background:var(--heat-0)"></span>
+          <span class="legend-box" style="background:var(--heat-1)"></span>
+          <span class="legend-box" style="background:var(--heat-2)"></span>
+          <span class="legend-box" style="background:var(--heat-3)"></span>
+          <span class="legend-box" style="background:var(--heat-4)"></span>
+          <span>3j+</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Backup & Data Footer -->
+    <footer class="card footer-card">
+      <div>
+        <div class="card-title" style="font-size:13px;">Backup & Data Lokal</div>
+        <div class="card-subtitle">Disimpan di browser (localStorage)</div>
+      </div>
+      <div class="footer-actions">
+        <button type="button" class="btn-ghost" id="btnExport">Export JSON</button>
+        <button type="button" class="btn-ghost" id="btnImportTrigger">Import JSON</button>
+        <input type="file" id="importFile" accept=".json,application/json" class="hidden" />
+        <button type="button" class="btn-danger-ghost" id="btnReset">Reset Data</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Day Drawer Modal -->
+  <div class="overlay" id="dayOverlay">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title" id="drawerDateTitle">31 Desember 2026</div>
+          <div class="card-subtitle tabular" id="drawerTotalHours">Total: 0.0 jam</div>
+        </div>
+        <button type="button" class="close-btn" id="closeDayModal">✕</button>
+      </div>
+
+      <div class="card-title" style="font-size:13px; margin-bottom:8px;">Daftar Sesi Hari Ini</div>
+      <div class="session-list" id="drawerSessions"></div>
+
+      <div class="divider"></div>
+
+      <div class="card-title" style="font-size:13px; margin-bottom:4px;">Gangguan / Catatan Hari Ini</div>
+      <div class="card-subtitle" style="margin-bottom:10px;">Biar nanti pas review tahu kenapa jam immersion lagi dikit</div>
+
+      <div class="blocker-tags" id="blockerTags"></div>
+
+      <div class="field" style="margin-bottom:12px;">
+        <textarea id="dayReflection" rows="3" placeholder="Tulis catatan bebas hari ini... (opsional)"></textarea>
+      </div>
+
+      <button type="button" class="btn-primary" id="btnSaveDayMeta">Simpan Catatan Harian</button>
+    </div>
+  </div>
+
+  <!-- Edit Goal Modal -->
+  <div class="overlay" id="goalOverlay">
+    <div class="modal" role="dialog" aria-modal="true" style="max-width:400px;">
+      <div class="modal-header">
+        <div class="modal-title">Ubah Target Jam</div>
+        <button type="button" class="close-btn" id="closeGoalModal">✕</button>
+      </div>
+      <div class="card-subtitle" style="margin-bottom:12px;">
+        Log lama tidak akan terhapus. Kamu bisa turunkan atau naikkan target kapan saja.
+      </div>
+      <div class="field" style="margin-bottom:12px;">
+        <label for="goalInput">Target Total (jam)</label>
+        <input type="number" id="goalInput" min="10" step="10" placeholder="1000" />
+      </div>
+      <div class="preset-row" style="margin-bottom:16px;">
+        <button type="button" class="preset-btn goal-preset" data-goal="500">500j</button>
+        <button type="button" class="preset-btn goal-preset" data-goal="1000">1,000j</button>
+        <button type="button" class="preset-btn goal-preset" data-goal="1500">1,500j</button>
+        <button type="button" class="preset-btn goal-preset" data-goal="2000">2,000j</button>
+      </div>
+      <button type="button" class="btn-primary" id="btnSaveGoal">Simpan Target</button>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal (tanpa confirm()/alert()) -->
+  <div class="overlay" id="confirmOverlay">
+    <div class="modal" role="dialog" aria-modal="true" style="max-width:380px;">
+      <div class="modal-header">
+        <div class="modal-title" id="confirmTitle">Konfirmasi</div>
+        <button type="button" class="close-btn" id="closeConfirmModal">✕</button>
+      </div>
+      <div class="card-subtitle" id="confirmMessage" style="margin-bottom:16px;"></div>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn-ghost" id="btnConfirmCancel" style="flex:1;">Batal</button>
+        <button type="button" class="btn-danger-ghost" id="btnConfirmOk" style="flex:1; background:rgba(244,63,94,0.16);">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "immersion_log_v1";
+
+      const MEDIUM_COLORS = {
+        "YouTube": "#ef4444",
+        "Manga": "#f59e0b",
+        "Anime": "#6366f1",
+        "Podcast": "#10b981",
+        "Reading/Novel": "#06b6d4",
+        "Lainnya": "#94a3b8"
+      };
+
+      const BLOCKER_OPTIONS = [
+        "Lembur",
+        "Capek/Ngantuk",
+        "Sakit",
+        "Distraksi HP",
+        "Sibuk/Acara",
+        "Lagi Burnout"
+      ];
+
+      const MONTH_NAMES = [
+        "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+        "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+      ];
+
+      // Helpers tanggal lokal YYYY-MM-DD
+      function toLocalDateStr(dateObj) {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+        const d = String(dateObj.getDate()).padStart(2, "0");
+        return `${y}-${m}-${d}`;
+      }
+
+      function addDays(baseDate, offset) {
+        const d = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate());
+        d.setDate(d.getDate() + offset);
+        return toLocalDateStr(d);
+      }
+
+      function formatReadableDate(dateStr) {
+        const [y, m, d] = dateStr.split("-").map(Number);
+        return `${d} ${MONTH_NAMES[m - 1]} ${y}`;
+      }
+
+      function createSeedData() {
+        const today = new Date();
+        return {
+          goalHours: 1000,
+          logs: [
+            { id: "seed-1", date: addDays(today, 0), medium: "YouTube", hours: 1.5, note: "Vlog jalan-jalan Tokyo tanpa sub" },
+            { id: "seed-2", date: addDays(today, 0), medium: "Manga", hours: 0.75, note: "Yotsubato vol 1" },
+            { id: "seed-3", date: addDays(today, -1), medium: "Podcast", hours: 0.5, note: "Dengerin sambil commuting" },
+            { id: "seed-4", date: addDays(today, -2), medium: "Anime", hours: 2.0, note: "Frieren marathon 5 episode" },
+            { id: "seed-5", date: addDays(today, -3), medium: "YouTube", hours: 3.25, note: "Weekend full immersion" },
+            { id: "seed-6", date: addDays(today, -5), medium: "Reading/Novel", hours: 0.4, note: "Baca beberapa halaman sebelum tidur" },
+            { id: "seed-7", date: addDays(today, -6), medium: "Manga", hours: 1.25, note: "Baca Santai" }
+          ],
+          dayMeta: {
+            [addDays(today, -1)]: {
+              blockers: ["Lembur", "Capek/Ngantuk"],
+              reflection: "Balik kerja udah jam 9 malam, cuma sempet dengerin podcast sebentar."
+            },
+            [addDays(today, -5)]: {
+              blockers: ["Distraksi HP"],
+              reflection: "Kebanyakan scrolling sosmed malam-malam."
+            }
+          }
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            const seed = createSeedData();
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
+            return seed;
+          }
+          const parsed = JSON.parse(raw);
+          return {
+            goalHours: Number(parsed.goalHours) > 0 ? Number(parsed.goalHours) : 1000,
+            logs: Array.isArray(parsed.logs) ? parsed.logs : [],
+            dayMeta: parsed.dayMeta && typeof parsed.dayMeta === "object" ? parsed.dayMeta : {}
+          };
+        } catch (err) {
+          console.error("Gagal memuat state:", err);
+          return createSeedData();
+        }
+      }
+
+      let state = loadState();
+      const todayDate = new Date();
+      let viewYear = todayDate.getFullYear();
+      let viewMonth = todayDate.getMonth();
+      let activeDrawerDate = null;
+      let activeDrawerBlockers = [];
+      let confirmCallback = null;
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          console.error("Gagal menyimpan state:", err);
+          showToast("Gagal menyimpan data ke browser.");
+        }
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove("show"), 2400);
+      }
+
+      function openConfirm(title, message, onOk) {
+        document.getElementById("confirmTitle").textContent = title;
+        document.getElementById("confirmMessage").textContent = message;
+        confirmCallback = onOk;
+        document.getElementById("confirmOverlay").classList.add("open");
+      }
+
+      function closeConfirm() {
+        document.getElementById("confirmOverlay").classList.remove("open");
+        confirmCallback = null;
+      }
+
+      function getDailyTotals() {
+        const map = {};
+        for (const log of state.logs) {
+          map[log.date] = (map[log.date] || 0) + Number(log.hours || 0);
+        }
+        return map;
+      }
+
+      function renderDashboard() {
+        const totalHours = state.logs.reduce((acc, l) => acc + Number(l.hours || 0), 0);
+        const goal = state.goalHours;
+        const pct = Math.min(100, goal > 0 ? (totalHours / goal) * 100 : 0);
+        const remaining = Math.max(0, goal - totalHours);
+
+        document.getElementById("heroHours").innerHTML =
+          `${totalHours.toFixed(1)} <span>/ ${goal.toLocaleString("id-ID")} jam</span>`;
+        document.getElementById("heroPercent").textContent = `${pct.toFixed(1)}%`;
+        document.getElementById("progressFill").style.width = `${pct}%`;
+        document.getElementById("remainingText").textContent =
+          remaining > 0 ? `Sisa ${remaining.toLocaleString("id-ID", { maximumFractionDigits: 1 })} jam` : "Target tercapai! 🎉";
+
+        // Rata-rata harian & estimasi
+        const dailyMap = getDailyTotals();
+        const activeDates = Object.keys(dailyMap).sort();
+        let avg = 0;
+        if (activeDates.length > 0) {
+          const first = new Date(activeDates[0] + "T00:00:00");
+          const now = new Date(toLocalDateStr(new Date()) + "T00:00:00");
+          const daySpan = Math.max(1, Math.floor((now - first) / 86400000) + 1);
+          avg = totalHours / daySpan;
+        }
+        document.getElementById("avgDaily").textContent = `${avg.toFixed(2)} jam/hari`;
+
+        const etaEl = document.getElementById("etaText");
+        if (remaining <= 0) {
+          etaEl.textContent = "Selesai";
+        } else if (avg > 0.01) {
+          const daysLeft = Math.ceil(remaining / avg);
+          if (daysLeft < 45) {
+            etaEl.textContent = `~${daysLeft} hari lagi`;
+          } else if (daysLeft < 365) {
+            etaEl.textContent = `~${(daysLeft / 30).toFixed(1)} bulan lagi`;
+          } else {
+            etaEl.textContent = `~${(daysLeft / 365).toFixed(1)} tahun lagi`;
+          }
+        } else {
+          etaEl.textContent = "—";
+        }
+
+        // Breakdown medium
+        const byMedium = {};
+        for (const l of state.logs) {
+          const m = l.medium || "Lainnya";
+          byMedium[m] = (byMedium[m] || 0) + Number(l.hours || 0);
+        }
+        const pillList = document.getElementById("mediumBreakdown");
+        pillList.innerHTML = "";
+        const entries = Object.entries(byMedium).sort((a, b) => b[1] - a[1]);
+        if (entries.length === 0) {
+          pillList.innerHTML = `<span class="card-subtitle">Belum ada log immersion.</span>`;
+        } else {
+          for (const [medium, hrs] of entries) {
+            const color = MEDIUM_COLORS[medium] || MEDIUM_COLORS["Lainnya"];
+            const pill = document.createElement("div");
+            pill.className = "pill tabular";
+            pill.innerHTML = `<span class="pill-dot" style="background:${color}"></span>${medium} <strong>${hrs.toFixed(1)}j</strong>`;
+            pillList.appendChild(pill);
+          }
+        }
+      }
+
+      function getHeatLevel(hours) {
+        if (!hours || hours <= 0) return 0;
+        if (hours < 0.5) return 1;
+        if (hours < 1.5) return 2;
+        if (hours < 3.0) return 3;
+        return 4;
+      }
+
+      function renderCalendar() {
+        document.getElementById("calMonthLabel").textContent = `${MONTH_NAMES[viewMonth]} ${viewYear}`;
+        const grid = document.getElementById("calGrid");
+        grid.innerHTML = "";
+
+        const dailyMap = getDailyTotals();
+        const todayStr = toLocalDateStr(new Date());
+
+        const firstOfMonth = new Date(viewYear, viewMonth, 1);
+        const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+        // Sen = 0 ... Min = 6
+        const startOffset = (firstOfMonth.getDay() + 6) % 7;
+
+        for (let i = 0; i < startOffset; i++) {
+          const emptyCell = document.createElement("div");
+          emptyCell.className = "cal-cell empty";
+          grid.appendChild(emptyCell);
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          const dateStr = `${viewYear}-${String(viewMonth + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+          const hrs = dailyMap[dateStr] || 0;
+          const lvl = getHeatLevel(hrs);
+          const meta = state.dayMeta[dateStr];
+          const hasNote = meta && ((meta.blockers && meta.blockers.length > 0) || (meta.reflection && meta.reflection.trim().length > 0));
+
+          const cell = document.createElement("button");
+          cell.type = "button";
+          cell.className = `cal-cell lvl-${lvl}${dateStr === todayStr ? " today" : ""}`;
+          cell.setAttribute("aria-label", `${formatReadableDate(dateStr)}, ${hrs.toFixed(1)} jam`);
+          cell.innerHTML = `
+            <span class="cal-date tabular">${day}</span>
+            ${hasNote ? '<span class="note-dot" title="Ada catatan/gangguan"></span>' : ""}
+            <span class="cal-hours tabular">${hrs > 0 ? hrs.toFixed(1) + "h" : "0h"}</span>
+          `;
+          cell.addEventListener("click", () => openDayDrawer(dateStr));
+          grid.appendChild(cell);
+        }
+      }
+
+      function renderDrawer() {
+        if (!activeDrawerDate) return;
+        document.getElementById("drawerDateTitle").textContent = formatReadableDate(activeDrawerDate);
+
+        const dayLogs = state.logs.filter((l) => l.date === activeDrawerDate);
+        const total = dayLogs.reduce((acc, l) => acc + Number(l.hours || 0), 0);
+        document.getElementById("drawerTotalHours").textContent = `Total: ${total.toFixed(2)} jam`;
+
+        const listEl = document.getElementById("drawerSessions");
+        listEl.innerHTML = "";
+        if (dayLogs.length === 0) {
+          listEl.innerHTML = `<div class="empty-state">Belum ada sesi immersion di tanggal ini.</div>`;
+        } else {
+          for (const log of dayLogs) {
+            const color = MEDIUM_COLORS[log.medium] || MEDIUM_COLORS["Lainnya"];
+            const item = document.createElement("div");
+            item.className = "session-item";
+            item.innerHTML = `
+              <div class="session-info">
+                <div class="session-meta tabular">
+                  <span class="pill-dot" style="background:${color}"></span>
+                  <span>${log.medium}</span>
+                  <span style="color:var(--emerald)">${Number(log.hours).toFixed(2)}j</span>
+                </div>
+                ${log.note ? `<div class="session-note">${escapeHtml(log.note)}</div>` : ""}
+              </div>
+              <button type="button" class="del-btn" data-id="${log.id}">Hapus</button>
+            `;
+            item.querySelector(".del-btn").addEventListener("click", () => {
+              state.logs = state.logs.filter((l) => l.id !== log.id);
+              saveState();
+              renderAll();
+              renderDrawer();
+              showToast("Sesi dihapus.");
+            });
+            listEl.appendChild(item);
+          }
+        }
+
+        const tagsEl = document.getElementById("blockerTags");
+        tagsEl.innerHTML = "";
+        for (const tag of BLOCKER_OPTIONS) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `tag-btn${activeDrawerBlockers.includes(tag) ? " active" : ""}`;
+          btn.textContent = tag;
+          btn.addEventListener("click", () => {
+            if (activeDrawerBlockers.includes(tag)) {
+              activeDrawerBlockers = activeDrawerBlockers.filter((t) => t !== tag);
+            } else {
+              activeDrawerBlockers.push(tag);
+            }
+            btn.classList.toggle("active");
+          });
+          tagsEl.appendChild(btn);
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function openDayDrawer(dateStr) {
+        activeDrawerDate = dateStr;
+        const meta = state.dayMeta[dateStr] || { blockers: [], reflection: "" };
+        activeDrawerBlockers = [...(meta.blockers || [])];
+        document.getElementById("dayReflection").value = meta.reflection || "";
+        renderDrawer();
+        document.getElementById("dayOverlay").classList.add("open");
+      }
+
+      function closeDayDrawer() {
+        document.getElementById("dayOverlay").classList.remove("open");
+        activeDrawerDate = null;
+      }
+
+      function renderAll() {
+        renderDashboard();
+        renderCalendar();
+      }
+
+      // Event Listeners
+      document.getElementById("logDate").value = toLocalDateStr(new Date());
+
+      document.querySelectorAll(".preset-btn[data-min]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.getElementById("logUnit").value = "minutes";
+          document.getElementById("logDuration").value = btn.dataset.min;
+        });
+      });
+
+      document.getElementById("quickLogForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const date = document.getElementById("logDate").value || toLocalDateStr(new Date());
+        const medium = document.getElementById("logMedium").value;
+        const rawDuration = parseFloat(document.getElementById("logDuration").value);
+        const unit = document.getElementById("logUnit").value;
+        const note = document.getElementById("logNote").value.trim();
+
+        if (!rawDuration || rawDuration <= 0) {
+          showToast("Masukkan durasi yang valid.");
+          return;
+        }
+
+        const hours = unit === "minutes" ? rawDuration / 60 : rawDuration;
+        state.logs.push({
+          id: "log-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+          date,
+          medium,
+          hours: Math.round(hours * 100) / 100,
+          note
+        });
+
+        saveState();
+        document.getElementById("logDuration").value = "";
+        document.getElementById("logNote").value = "";
+        renderAll();
+        showToast(`+${hours.toFixed(2)}j ${medium} tersimpan!`);
+      });
+
+      document.getElementById("prevMonth").addEventListener("click", () => {
+        viewMonth--;
+        if (viewMonth < 0) {
+          viewMonth = 11;
+          viewYear--;
+        }
+        renderCalendar();
+      });
+
+      document.getElementById("nextMonth").addEventListener("click", () => {
+        viewMonth++;
+        if (viewMonth > 11) {
+          viewMonth = 0;
+          viewYear++;
+        }
+        renderCalendar();
+      });
+
+      document.getElementById("closeDayModal").addEventListener("click", closeDayDrawer);
+      document.getElementById("dayOverlay").addEventListener("click", (e) => {
+        if (e.target.id === "dayOverlay") closeDayDrawer();
+      });
+
+      document.getElementById("btnSaveDayMeta").addEventListener("click", () => {
+        if (!activeDrawerDate) return;
+        const reflection = document.getElementById("dayReflection").value.trim();
+        if (activeDrawerBlockers.length === 0 && !reflection) {
+          delete state.dayMeta[activeDrawerDate];
+        } else {
+          state.dayMeta[activeDrawerDate] = {
+            blockers: [...activeDrawerBlockers],
+            reflection
+          };
+        }
+        saveState();
+        renderCalendar();
+        closeDayDrawer();
+        showToast("Catatan harian disimpan.");
+      });
+
+      // Edit Goal Modal
+      const goalOverlay = document.getElementById("goalOverlay");
+      document.getElementById("btnEditGoalTop").addEventListener("click", () => {
+        document.getElementById("goalInput").value = state.goalHours;
+        goalOverlay.classList.add("open");
+      });
+      document.getElementById("closeGoalModal").addEventListener("click", () => {
+        goalOverlay.classList.remove("open");
+      });
+      goalOverlay.addEventListener("click", (e) => {
+        if (e.target === goalOverlay) goalOverlay.classList.remove("open");
+      });
+      document.querySelectorAll(".goal-preset").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.getElementById("goalInput").value = btn.dataset.goal;
+        });
+      });
+      document.getElementById("btnSaveGoal").addEventListener("click", () => {
+        const val = Number(document.getElementById("goalInput").value);
+        if (!val || val < 10) {
+          showToast("Target minimal 10 jam.");
+          return;
+        }
+        state.goalHours = Math.round(val);
+        saveState();
+        renderDashboard();
+        goalOverlay.classList.remove("open");
+        showToast(`Target diubah ke ${state.goalHours.toLocaleString("id-ID")} jam!`);
+      });
+
+      // Confirm Modal Listeners
+      document.getElementById("closeConfirmModal").addEventListener("click", closeConfirm);
+      document.getElementById("btnConfirmCancel").addEventListener("click", closeConfirm);
+      document.getElementById("confirmOverlay").addEventListener("click", (e) => {
+        if (e.target.id === "confirmOverlay") closeConfirm();
+      });
+      document.getElementById("btnConfirmOk").addEventListener("click", () => {
+        if (typeof confirmCallback === "function") confirmCallback();
+        closeConfirm();
+      });
+
+      // Export / Import / Reset
+      document.getElementById("btnExport").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `immersion-log-${toLocalDateStr(new Date())}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("Backup JSON berhasil diunduh.");
+      });
+
+      document.getElementById("btnImportTrigger").addEventListener("click", () => {
+        document.getElementById("importFile").click();
+      });
+
+      document.getElementById("importFile").addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            if (!Array.isArray(parsed.logs)) throw new Error("Format tidak valid");
+            state = {
+              goalHours: Number(parsed.goalHours) > 0 ? Number(parsed.goalHours) : 1000,
+              logs: parsed.logs,
+              dayMeta: parsed.dayMeta && typeof parsed.dayMeta === "object" ? parsed.dayMeta : {}
+            };
+            saveState();
+            renderAll();
+            showToast("Data JSON berhasil diimpor!");
+          } catch (err) {
+            showToast("File JSON tidak valid.");
+          }
+          e.target.value = "";
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById("btnReset").addEventListener("click", () => {
+        openConfirm(
+          "Reset Semua Data?",
+          "Semua log immersion dan catatan gangguan di browser ini akan dihapus. Pastikan kamu sudah Export JSON kalau masih butuh.",
+          () => {
+            state = { goalHours: 1000, logs: [], dayMeta: {} };
+            saveState();
+            renderAll();
+            showToast("Semua data berhasil direset.");
+          }
+        );
+      });
+
+      // Init
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
