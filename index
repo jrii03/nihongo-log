@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0b0f19" />
+  <link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#0f172a">
   <title>Immersion Log — Tracker Bahasa Jepang</title>
   <style>
     :root {
@@ -1428,5 +1430,14 @@
       renderAll();
     })();
   </script>
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch((err) => {
+        console.log('SW registration failed:', err);
+      });
+    });
+  }
+</script>
 </body>
 </html>
